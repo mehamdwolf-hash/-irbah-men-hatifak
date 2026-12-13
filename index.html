@@ -28,8 +28,6 @@
     --line:#E6E0D2;
     --radius:20px;
     --shadow:0 10px 30px rgba(7,51,47,.10),0 2px 8px rgba(7,51,47,.06);
-    --shadow-lift:0 16px 40px rgba(7,51,47,.16),0 4px 12px rgba(7,51,47,.08);
-    --nav-h:50px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -48,57 +46,9 @@
     border-radius:8px;
   }
   .wrap{max-width:920px;margin:0 auto;padding:0 16px}
-  section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
+  section[id]{scroll-margin-top:16px}
 
-  /* ---------- Sticky top mini-nav ---------- */
-  .topnav{
-    position:sticky;top:0;z-index:60;
-    height:var(--nav-h);
-    background:rgba(7,51,47,.96);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(239,194,94,.35);
-    box-shadow:0 4px 18px rgba(7,51,47,.25);
-    color:#fff;
-  }
-  .topnav .wrap{
-    height:100%;
-    display:flex;align-items:center;gap:14px;
-  }
-  .nav-brand{
-    flex:0 0 auto;
-    display:flex;align-items:center;gap:8px;
-    color:#fff;text-decoration:none;
-    font-size:16px;font-weight:900;line-height:1.3;
-    white-space:nowrap;
-  }
-  .nav-brand .logo{
-    width:30px;height:30px;border-radius:9px;
-    background:linear-gradient(145deg,var(--gold-bright),var(--gold));
-    display:flex;align-items:center;justify-content:center;
-    color:#3A2A00;
-    box-shadow:0 4px 12px rgba(217,164,65,.45);
-  }
-  .nav-brand .logo svg{width:17px;height:17px}
-  .nav-links{
-    flex:1;min-width:0;
-    display:flex;gap:2px;
-    overflow-x:auto;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{
-    flex:0 0 auto;
-    color:#D3E9E4;text-decoration:none;
-    font-size:13.5px;font-weight:700;
-    padding:6px 11px;border-radius:999px;
-    white-space:nowrap;
-    transition:background .15s ease,color .15s ease;
-  }
-  .nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
-
-  /* ---------- Hero ---------- */
+  /* ---------- Hero: one screen, one button ---------- */
   .hero{
     position:relative;
     overflow:hidden;
@@ -107,20 +57,33 @@
       radial-gradient(640px 340px at 85% -60px,rgba(239,194,94,.35),transparent 65%),
       radial-gradient(480px 300px at 0% 115%,rgba(14,107,98,.55),transparent 65%),
       linear-gradient(165deg,#0E6B62 0%,var(--teal) 45%,var(--teal-deep) 100%);
-    padding:18px 0 46px;
+    padding:20px 0 30px;
   }
   .hero::before,.hero::after{
     content:"";position:absolute;border-radius:50%;
     border:1.5px solid rgba(255,255,255,.14);
     pointer-events:none;
   }
-  .hero::before{width:380px;height:380px;top:-210px;inset-inline-end:-110px}
-  .hero::after{width:250px;height:250px;bottom:-170px;inset-inline-start:-70px;border-color:rgba(239,194,94,.25)}
-  .hero .wrap{position:relative;z-index:1}
+  .hero::before{width:380px;height:380px;top:-230px;inset-inline-end:-110px}
+  .hero::after{width:250px;height:250px;bottom:-190px;inset-inline-start:-70px;border-color:rgba(239,194,94,.25)}
+  .hero .wrap{position:relative;z-index:1;max-width:640px}
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:15px;font-weight:900;line-height:1.3;
+  }
+  .brand .logo{
+    width:28px;height:28px;border-radius:8px;
+    background:linear-gradient(145deg,var(--gold-bright),var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    color:#3A2A00;
+    box-shadow:0 4px 12px rgba(217,164,65,.45);
+  }
+  .brand .logo svg{width:16px;height:16px}
   .hero h1{
-    font-size:clamp(26px,7vw,44px);
+    margin-top:14px;
+    font-size:clamp(28px,7.5vw,44px);
     font-weight:900;
-    line-height:1.5;
+    line-height:1.45;
     letter-spacing:-.2px;
   }
   .hero h1 .line{display:block}
@@ -130,141 +93,73 @@
     font-size:15px;
     font-weight:600;
     color:#D3E9E4;
-    max-width:620px;
-    line-height:1.8;
+    line-height:1.75;
   }
-  .chips{
-    list-style:none;
-    display:flex;flex-wrap:nowrap;gap:8px;
-    margin-top:12px;
-  }
-  .chips li{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.22);
-    color:#fff;
-    font-size:12.5px;font-weight:700;
-    padding:4px 11px;border-radius:999px;
-    white-space:nowrap;
-    backdrop-filter:blur(4px);
-  }
-  .chips li.badge{
-    background:rgba(239,194,94,.16);
-    border-color:rgba(239,194,94,.55);
-    color:#FFE9B0;
-  }
-  .chips svg{width:13px;height:13px;color:var(--gold-bright)}
 
-  /* Numbered section label inside hero (01 التطبيقات) */
-  .sec-label{
-    display:flex;align-items:center;gap:10px;
+  /* Primary CTA — device-aware, swapped by JS for iPhone/iPad */
+  .primary-cta{
     margin-top:18px;
-  }
-  .sec-label .num{
-    font-size:13px;font-weight:900;letter-spacing:1px;
-    color:var(--teal-deep);
-    background:linear-gradient(145deg,var(--gold-bright),var(--gold));
-    padding:2px 10px;border-radius:999px;
-    line-height:1.6;
-  }
-  .sec-label .txt{font-size:15px;font-weight:800;color:#fff}
-  .sec-label .rule{
-    flex:1;height:1.5px;border-radius:2px;
-    background:linear-gradient(to left,rgba(239,194,94,.7),transparent);
-  }
-
-  /* ---------- Offer cards ---------- */
-  .offers{
-    position:relative;z-index:2;
-    margin-top:-24px;
-    display:grid;gap:14px;
-  }
-  .card{
-    position:relative;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    box-shadow:var(--shadow);
-  }
-  .card.primary{
-    border:2px solid var(--gold);
-    box-shadow:var(--shadow-lift);
-  }
-  .card .flag{
-    position:absolute;top:-13px;inset-inline-start:18px;
-    background:linear-gradient(145deg,var(--gold-bright),var(--gold));
-    color:#3A2A00;
-    font-size:12.5px;font-weight:800;
-    padding:3px 13px;border-radius:999px;
-    box-shadow:0 4px 12px rgba(217,164,65,.5);
-  }
-  .card-top{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-  }
-  .app-id{display:flex;align-items:center;gap:12px;min-width:0}
-  .app-icon{
-    width:48px;height:48px;flex:0 0 auto;
-    border-radius:14px;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .app-icon svg{width:26px;height:26px}
-  .app-icon.gold{background:linear-gradient(145deg,#FBF0D3,#F5DFAC);color:var(--gold-deep)}
-  .app-icon.teal{background:var(--teal-soft);color:var(--teal)}
-  .card h3{
-    font-size:20px;font-weight:900;color:var(--teal-deep);
-    line-height:1.35;
-  }
-  .card .tag{
-    display:block;
-    font-size:12.5px;font-weight:700;color:var(--muted);
-    line-height:1.5;
-  }
-  .amount{text-align:end;flex:0 0 auto}
-  .amount .upto{
-    display:block;
-    font-size:12px;font-weight:700;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:66px;
+    padding:14px 20px;
+    border-radius:16px;
+    font-size:19px;font-weight:900;
     line-height:1.4;
-  }
-  .amount strong{
-    display:block;
-    font-size:33px;font-weight:900;line-height:1.15;
-    color:var(--teal);
-    letter-spacing:-.5px;
-  }
-  .card.primary .amount strong{color:var(--gold-deep)}
-  .card-desc{
-    margin-top:9px;
-    font-size:14px;font-weight:600;
-    color:#33413F;
-    line-height:1.7;
-  }
-  .card-desc .reality{color:var(--muted)}
-  .cta{
-    margin-top:12px;
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    min-height:56px;
-    padding:12px 18px;
-    border-radius:15px;
-    font-size:17.5px;font-weight:900;
+    text-align:center;
     text-decoration:none;
-    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
-  }
-  .cta svg{width:20px;height:20px;flex:0 0 auto}
-  .cta.gold{
     background:linear-gradient(160deg,var(--gold-bright),var(--gold) 60%,#C9972F);
     color:#2A1E00;
-    box-shadow:0 8px 20px rgba(217,164,65,.45);
+    box-shadow:0 10px 26px rgba(217,164,65,.5);
+    transition:transform .15s ease,filter .15s ease;
   }
-  .cta.teal{
-    background:linear-gradient(160deg,var(--teal-mid),var(--teal));
-    color:#fff;
-    box-shadow:0 8px 20px rgba(11,79,74,.35);
+  .primary-cta svg{width:22px;height:22px;flex:0 0 auto}
+  .primary-cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .primary-cta:active{transform:scale(.985)}
+  .primary-micro{
+    margin-top:9px;
+    text-align:center;
+    font-size:13px;font-weight:700;
+    color:#D3E9E4;
+    line-height:1.7;
   }
-  .cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
-  .cta:active{transform:scale(.985)}
 
-  /* ---------- Sections ---------- */
+  /* Secondary offer — small link right under */
+  .secondary-cta{
+    margin-top:12px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;
+    padding:10px 16px;
+    border-radius:14px;
+    border:1.5px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    font-size:15px;font-weight:800;
+    line-height:1.5;
+    text-align:center;
+    text-decoration:none;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .secondary-cta svg{width:18px;height:18px;flex:0 0 auto;color:var(--gold-bright)}
+  .secondary-cta:hover{background:rgba(255,255,255,.16)}
+  .secondary-cta:active{transform:scale(.985)}
+
+  /* Honest micro-proof */
+  .proof{
+    margin-top:16px;
+    display:flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(239,194,94,.45);
+    border-radius:14px;
+    padding:11px 14px;
+    font-size:14px;font-weight:700;
+    color:#E2F0EC;
+    line-height:1.7;
+  }
+  .proof svg{width:22px;height:22px;flex:0 0 auto;color:var(--gold-bright)}
+  .proof strong{color:#fff;font-weight:900}
+  .proof .free{display:block;font-size:13px;color:#D3E9E4;font-weight:700}
+
+  /* ---------- Sections (below the fold) ---------- */
   section.block{margin-top:42px}
   .sec-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
   .sec-head .num{
@@ -347,6 +242,15 @@
     padding-bottom:12px;margin-bottom:6px;
     border-bottom:2px dashed var(--line);
   }
+  .app-id{display:flex;align-items:center;gap:12px;min-width:0}
+  .app-icon{
+    width:48px;height:48px;flex:0 0 auto;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .app-icon svg{width:26px;height:26px}
+  .app-icon.gold{background:linear-gradient(145deg,#FBF0D3,#F5DFAC);color:var(--gold-deep)}
+  .app-icon.teal{background:var(--teal-soft);color:var(--teal)}
   .earn-head .app-id{gap:10px}
   .earn-head .app-icon{width:42px;height:42px;border-radius:12px}
   .earn-head .app-icon svg{width:23px;height:23px}
@@ -660,10 +564,9 @@
     font-size:13.5px;font-weight:800;color:var(--gold-deep);
   }
 
-  /* ---------- Sticky bottom bar (mobile) ---------- */
+  /* ---------- Sticky bottom bar: one device-aware CTA (mobile) ---------- */
   .sticky-bar{
     position:fixed;inset-inline:0;bottom:0;z-index:50;
-    display:flex;gap:10px;
     padding:10px 14px calc(10px + env(safe-area-inset-bottom));
     background:rgba(247,245,239,.88);
     backdrop-filter:blur(12px);
@@ -672,40 +575,29 @@
     box-shadow:0 -6px 24px rgba(7,51,47,.10);
   }
   .sticky-bar a{
-    flex:1;
-    display:flex;align-items:center;justify-content:center;gap:7px;
-    min-height:54px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:56px;
     border-radius:14px;
-    font-size:15px;font-weight:900;
+    font-size:16.5px;font-weight:900;
+    line-height:1.4;
+    text-align:center;
     text-decoration:none;
-    transition:transform .15s ease,filter .15s ease;
-  }
-  .sticky-bar a:active{transform:scale(.98)}
-  .sticky-bar .s-gold{
     background:linear-gradient(160deg,var(--gold-bright),var(--gold) 60%,#C9972F);
     color:#2A1E00;
     box-shadow:0 6px 16px rgba(217,164,65,.45);
+    transition:transform .15s ease,filter .15s ease;
   }
-  .sticky-bar .s-teal{
-    background:linear-gradient(160deg,var(--teal-mid),var(--teal));
-    color:#fff;
-    box-shadow:0 6px 16px rgba(11,79,74,.35);
-  }
-  .sticky-bar .amt{font-weight:900;opacity:.85;font-size:14px}
+  .sticky-bar a svg{width:20px;height:20px;flex:0 0 auto}
+  .sticky-bar a:active{transform:scale(.98)}
   @media (max-width:719px){
     body{padding-bottom:92px}
   }
   @media (min-width:720px){
     .sticky-bar{display:none}
-    .offers{grid-template-columns:1fr 1fr;align-items:stretch}
-    .card{display:flex;flex-direction:column}
-    .card .cta{margin-top:auto}
-    .card-desc{margin-bottom:14px}
+    .hero{padding:36px 0 44px}
     .steps{grid-template-columns:repeat(3,1fr)}
     .steps li{padding-inline-start:18px;padding-top:70px}
     .steps li::before{top:16px;transform:none}
-    .hero{padding:36px 0 58px}
-    .nav-links{justify-content:flex-end}
     .facts{grid-template-columns:repeat(4,1fr)}
   }
 
@@ -717,123 +609,57 @@
   .anim{animation:fadeUp .65s cubic-bezier(.22,.8,.35,1) both}
   .d1{animation-delay:.05s}.d2{animation-delay:.15s}
   .d3{animation-delay:.25s}.d4{animation-delay:.38s}
-  .d5{animation-delay:.5s}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .anim{animation:none}
-    .cta,.sticky-bar a,details summary .plus,.nav-links a{transition:none}
+    .primary-cta,.secondary-cta,.sticky-bar a,details summary .plus{transition:none}
   }
 </style>
 </head>
 <body>
 
-<!-- Sticky top mini-nav -->
-<nav class="topnav" aria-label="التنقل في الصفحة">
+<!-- First screen: headline + ONE device-aware button. Default (no JS / Android / desktop): PlataCash primary. JS swaps to Holiday for iPhone/iPad (PlataCash is Android-only). -->
+<header class="hero" id="start">
   <div class="wrap">
-    <a class="nav-brand" href="#apps" aria-label="اربح من هاتفك — الأعلى">
+    <p class="brand anim d1">
       <span class="logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>
       </span>
       اربح من هاتفك
-    </a>
-    <div class="nav-links">
-      <a href="#apps">التطبيقات</a>
-      <a href="#steps">كيفاش تبدا</a>
-      <a href="#earnings">الأرباح</a>
-      <a href="#reality">الواقع</a>
-      <a href="#faq">الأسئلة</a>
-    </div>
-  </div>
-</nav>
+    </p>
 
-<header class="hero">
-  <div class="wrap">
     <h1 class="anim d1">
       <span class="line">جوج تطبيقات مجانية</span>
       <span class="line">كيخلّصو عبر <span class="gold" dir="ltr">PayPal</span></span>
     </h1>
-    <p class="sub anim d2">كيخدمو في المغرب وأغلب الدول العربية — بالأرقام الحقيقية، بلا كذوب وبلا وعود خيالية.</p>
+    <p class="sub anim d2">كيخدمو في المغرب والجزائر وتونس ومصر والسعودية وأغلب الدول العربية — بالأرقام الحقيقية، بلا كذوب.</p>
 
-    <ul class="chips anim d3" aria-label="مزايا">
-      <li class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        مجرّب بنفسي
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        مجاني
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        بلا بطاقة بنكية
-      </li>
-    </ul>
+    <a class="primary-cta anim d3" id="primary-cta" href="https://www.directcpi.com/view.php?id=5547439&pub=1748620" rel="nofollow sponsored noopener" aria-label="حمّل PlataCash مجاناً — تطبيق أندرويد، حتى 15.07 دولار">
+      <span id="primary-label">حمّل PlataCash مجاناً — حتى <span dir="ltr">$15.07</span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+    </a>
+    <p class="primary-micro anim d3" id="primary-micro">أندرويد • 10 مستويات في 30 يوم • ماشي مضمونة، أغلب الناس ~1 دولار</p>
 
-    <div class="sec-label anim d3" aria-hidden="true">
-      <span class="num" dir="ltr">01</span>
-      <span class="txt">التطبيقات</span>
-      <span class="rule"></span>
-    </div>
+    <a class="secondary-cta anim d3" id="secondary-cta" href="https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620" rel="nofollow sponsored noopener" aria-label="ابدأ في Holiday Lucky Rewards مجاناً — جميع الأجهزة، حتى 2.73 دولار">
+      <span id="secondary-label">عندك iPhone؟ ابدأ Holiday Lucky Rewards — حتى <span dir="ltr">$2.73</span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+    </a>
+
+    <p class="proof anim d4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/></svg>
+      <span>رصيدي الحقيقي دابا: <strong dir="ltr">$0.77</strong> (13 دجنبر 2026) — بديت من الصفر، بلا كذوب.
+        <span class="free">مجاني، بلا بطاقة بنكية، بلا رأس مال.</span>
+      </span>
+    </p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- 01 · Offer cards -->
-  <div class="offers" id="apps">
-    <article class="card primary anim d4">
-      <span class="flag">أعلى مبلغ</span>
-      <div class="card-top">
-        <div class="app-id">
-          <span class="app-icon gold" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.5a6 6 0 1 1-9 9"/><path d="M9 6.2v5.6M7.4 7.6c.4-.5 1-.8 1.6-.8 1 0 1.7.6 1.7 1.4 0 1.9-3.3 1-3.3 2.8 0 .8.7 1.4 1.6 1.4.7 0 1.3-.3 1.6-.9"/></svg>
-          </span>
-          <span>
-            <h3>PlataCash</h3>
-            <span class="tag">تطبيق أندرويد — العب وتقدّم</span>
-          </span>
-        </div>
-        <div class="amount">
-          <span class="upto">حتى</span>
-          <strong dir="ltr">$15.07</strong>
-        </div>
-      </div>
-      <p class="card-desc">10 مستويات في 30 يوم — ماشي مضمونة. <span class="reality">الواقع: أغلب الناس ~1 دولار (10 دراهم).</span></p>
-      <a class="cta gold" href="https://www.directcpi.com/view.php?id=5547439&pub=1748620" rel="nofollow sponsored noopener" aria-label="حمّل PlataCash مجاناً — تطبيق أندرويد، تسجيل مجاني">
-        حمّل PlataCash مجاناً
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
-      </a>
-    </article>
-
-    <article class="card anim d5">
-      <div class="card-top">
-        <div class="app-id">
-          <span class="app-icon teal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="m9 13 2 2 4-4.5"/><path d="M9 18.5h6"/></svg>
-          </span>
-          <span>
-            <h3>Holiday Lucky Rewards</h3>
-            <span class="tag">جميع الأجهزة — إيميل + مهمتين</span>
-          </span>
-        </div>
-        <div class="amount">
-          <span class="upto">حتى</span>
-          <strong dir="ltr">$2.73</strong>
-        </div>
-      </div>
-      <p class="card-desc">دخّل الإيميل وكمّل مهمتين، بلا تحميل وبلا تطبيق. <span class="reality">الواقع: مبلغ صغير والبداية سريعة.</span></p>
-      <!-- https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620: replace href with the real Holiday Lucky Rewards tracking link before deployment -->
-      <a class="cta teal" href="https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620" rel="nofollow sponsored noopener" aria-label="ابدأ في Holiday Lucky Rewards مجاناً — إيميل ومهمتين، جميع الأجهزة">
-        ابدأ مجاناً
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
-      </a>
-    </article>
-  </div>
-
-  <!-- 02 · Steps -->
+  <!-- 01 · Steps -->
   <section class="block" id="steps" aria-labelledby="steps-title">
     <div class="sec-head">
-      <span class="num" dir="ltr">02</span>
+      <span class="num" dir="ltr">01</span>
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       </span>
@@ -843,7 +669,7 @@
     <ol class="steps">
       <li>
         <strong>دخول للرابط</strong>
-        ضغط على زر التطبيق اللي بغيتي من الفوق — غادي يديك لصفحة التحميل أو التسجيل الرسمية.
+        ضغط على الزر الكبير من الفوق — غادي يديك لصفحة التحميل أو التسجيل الرسمية.
       </li>
       <li>
         <strong>ثبّت أو سجّل مجاناً</strong>
@@ -856,10 +682,10 @@
     </ol>
   </section>
 
-  <!-- 03 · Earnings -->
+  <!-- 02 · Earnings -->
   <section class="block" id="earnings" aria-labelledby="earnings-title">
     <div class="sec-head">
-      <span class="num" dir="ltr">03</span>
+      <span class="num" dir="ltr">02</span>
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20v-6M11 20V9M16 20v-9M21 20V5"/></svg>
       </span>
@@ -1047,7 +873,6 @@
               <a class="mini-cta gold" href="https://www.directcpi.com/view.php?id=5547439&pub=1748620" rel="nofollow sponsored noopener" aria-label="حمّل PlataCash مجاناً">حمّل PlataCash</a>
             </td>
             <td>
-              <!-- https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620: replace href with the real Holiday Lucky Rewards tracking link before deployment -->
               <a class="mini-cta teal" href="https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620" rel="nofollow sponsored noopener" aria-label="ابدأ في Holiday Lucky Rewards مجاناً">ابدأ Holiday</a>
             </td>
           </tr>
@@ -1067,7 +892,6 @@
         <span class="g-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
         </span>
-        <!-- https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620: replace href with the real Holiday Lucky Rewards tracking link before deployment -->
         <span>عندك iPhone ولا بغيتي تبدا بلا تحميل ← <a href="https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620" rel="nofollow sponsored noopener">Holiday Lucky Rewards</a></span>
       </li>
       <li class="best">
@@ -1079,10 +903,10 @@
     </ul>
   </section>
 
-  <!-- 04 · Honest reality -->
+  <!-- 03 · Honest reality -->
   <section class="block" id="reality" aria-labelledby="reality-title">
     <div class="sec-head">
-      <span class="num" dir="ltr">04</span>
+      <span class="num" dir="ltr">03</span>
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
       </span>
@@ -1112,10 +936,10 @@
     </div>
   </section>
 
-  <!-- 05 · FAQ -->
+  <!-- 04 · FAQ -->
   <section class="block" id="faq" aria-labelledby="faq-title">
     <div class="sec-head">
-      <span class="num" dir="ltr">05</span>
+      <span class="num" dir="ltr">04</span>
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       </span>
@@ -1141,7 +965,7 @@
       <summary>عندي iPhone، شنو ندير؟
         <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       </summary>
-      <p class="answer">PlataCash أندرويد فقط، فما غاديش يخدم عندك. بدا بـ Holiday Lucky Rewards: كيخدم على جميع الأجهزة بلا تحميل، غير الإيميل ومهمتين.</p>
+      <p class="answer">PlataCash أندرويد فقط، فما غاديش يخدم عندك. بدا بـ Holiday Lucky Rewards: كيخدم على جميع الأجهزة بلا تحميل، غير الإيميل ومهمتين — والزر الكبير في الأعلى غادي يوجّهك ليه تلقائياً.</p>
     </details>
 
     <details>
@@ -1185,7 +1009,7 @@
     </span>
     <p class="foot-line">تجربة بالأرقام الحقيقية — بلا كذوب وبلا وعود خيالية</p>
     <nav class="foot-links" aria-label="روابط سريعة">
-      <a href="#apps">التطبيقات</a>
+      <a href="#start">البداية</a>
       <a href="#steps">كيفاش تبدا</a>
       <a href="#earnings">الأرباح</a>
       <a href="#reality">الواقع</a>
@@ -1197,16 +1021,56 @@
 
 </main>
 
-<!-- Sticky bottom bar: always one tap away on mobile -->
-<nav class="sticky-bar" aria-label="روابط التطبيقات">
-  <a class="s-gold" href="https://www.directcpi.com/view.php?id=5547439&pub=1748620" rel="nofollow sponsored noopener" aria-label="حمّل PlataCash مجاناً — حتى 15.07 دولار">
-    PlataCash <span class="amt" dir="ltr">$15.07</span>
-  </a>
-  <!-- https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620: replace href with the real Holiday Lucky Rewards tracking link before deployment -->
-  <a class="s-teal" href="https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620" rel="nofollow sponsored noopener" aria-label="ابدأ في Holiday Lucky Rewards مجاناً — حتى 2.73 دولار">
-    Holiday <span class="amt" dir="ltr">$2.73</span>
+<!-- Sticky bottom bar: same device-aware primary CTA, always one tap away on mobile -->
+<nav class="sticky-bar" aria-label="رابط البداية">
+  <a id="sticky-cta" href="https://www.directcpi.com/view.php?id=5547439&pub=1748620" rel="nofollow sponsored noopener" aria-label="حمّل PlataCash مجاناً — حتى 15.07 دولار">
+    <span id="sticky-label">حمّل PlataCash مجاناً — حتى <span dir="ltr">$15.07</span></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
   </a>
 </nav>
+
+<script>
+(function () {
+  "use strict";
+  var PLATA = "https://www.directcpi.com/view.php?id=5547439&pub=1748620";
+  var HOLIDAY = "https://www.fastrsrvr.com/view.php?id=5547612&pub=1748620";
+
+  // Pure device classifier — kept separate so it can be unit-tested.
+  // iPadOS 13+ reports a Macintosh UA; multi-touch distinguishes it from a real Mac.
+  function pickDevice(ua, maxTouchPoints) {
+    ua = String(ua || "");
+    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+    if (/Macintosh/i.test(ua) && (maxTouchPoints || 0) > 1) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    return "desktop";
+  }
+
+  var device = pickDevice(navigator.userAgent, navigator.maxTouchPoints);
+  if (device !== "ios") return; // Android/desktop keep the PlataCash-first default markup.
+
+  // iPhone/iPad: PlataCash is Android-only, so Holiday becomes the primary CTA.
+  var primary = document.getElementById("primary-cta");
+  var primaryLabel = document.getElementById("primary-label");
+  var primaryMicro = document.getElementById("primary-micro");
+  var secondary = document.getElementById("secondary-cta");
+  var secondaryLabel = document.getElementById("secondary-label");
+  var sticky = document.getElementById("sticky-cta");
+  var stickyLabel = document.getElementById("sticky-label");
+
+  primary.href = HOLIDAY;
+  primary.setAttribute("aria-label", "ابدأ في Holiday Lucky Rewards مجاناً — جميع الأجهزة، حتى 2.73 دولار");
+  primaryLabel.innerHTML = 'ابدأ مجاناً — حتى <span dir="ltr">$2.73</span>';
+  primaryMicro.textContent = "Holiday Lucky Rewards • جميع الأجهزة • إيميل + مهمتين • بلا تحميل";
+
+  secondary.href = PLATA;
+  secondary.setAttribute("aria-label", "حمّل PlataCash مجاناً — أندرويد فقط، حتى 15.07 دولار");
+  secondaryLabel.innerHTML = 'عندك أندرويد؟ حمّل PlataCash — حتى <span dir="ltr">$15.07</span> (أندرويد فقط)';
+
+  sticky.href = HOLIDAY;
+  sticky.setAttribute("aria-label", "ابدأ في Holiday Lucky Rewards مجاناً — حتى 2.73 دولار");
+  stickyLabel.innerHTML = 'ابدأ مجاناً — حتى <span dir="ltr">$2.73</span>';
+})();
+</script>
 
 </body>
 </html>
